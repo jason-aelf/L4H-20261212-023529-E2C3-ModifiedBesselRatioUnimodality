@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023529-E2C3-ModifiedBesselRatioUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of real orders $\\nu_1\\ge \\nu_2>-1$ and every pair of real scales $0<a_1\\le a_2$, is the ratio\n\n$$\nR(x)=\\frac{I_{\\nu_1}(a_1x)}{I_{\\nu_2}(a_2x)}\n$$\n\nunimodal on $(0,\\infty)$?",
+          "title": "Unimodality of Ratios of Modified Bessel Functions",
+          "value": "The conjecture asks whether the ratio of two scaled modified Bessel functions has at most one change of monotonicity across the positive half-line, even when the orders differ by a noninteger."
+        },
+        "zh": {
+          "statement": "对任意实数阶 $\\nu_1\\ge \\nu_2>-1$ 和任意实数尺度 $0<a_1\\le a_2$，比值函数\n\n$$\nR(x)=\\frac{I_{\\nu_1}(a_1x)}{I_{\\nu_2}(a_2x)}\n$$\n\n在 $(0,\\infty)$ 上是否单峰？",
+          "title": "第一类修正贝塞尔函数比值的单峰性",
+          "value": "该猜想将阶差推广到任意允许的实数，询问两个分别带尺度参数的第一类修正贝塞尔函数之比在整个正半轴上的单调方向是否至多改变一次。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii Karp",
+          "Anna Vishnyakova",
+          "Yi Zhang"
+        ],
+        "locator": "Section Four, printed page twelve, the first assertion of Conjecture One.",
+        "path": "README.md",
+        "prior_credit": "Karp, Vishnyakova and Zhang discuss equal orders and positive even integer order differences on page eleven and conjecture unimodality for all admissible real orders on page twelve.",
+        "revision": "334f6898061874517a92e0a5b847224df1192d95",
+        "sha256": "82bcc0ac84511fb5c3f7af25f884e515e6bc3fad0638c0729ac26a739be47a99"
+      },
+      "state": "preparing",
+      "target_digest": "a189e9c08ed0b09f13bdce272a16892d686792073b80446969372442090b7745"
+    }
+  }
 }
