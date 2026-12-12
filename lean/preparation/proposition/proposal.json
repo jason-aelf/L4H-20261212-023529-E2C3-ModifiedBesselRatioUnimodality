@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of real orders $\\nu_1\\ge \\nu_2>-1$ and every pair of real scales $0<a_1\\le a_2$, is the ratio",
+      "id": "order-and-scale-domain",
+      "lean_fragment": "  ∀ nu1 nu2 a1 a2 : ℝ, -1 < nu2 → nu2 ≤ nu1 → 0 < a1 → a1 ≤ a2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $\\nu>-1$ and $z>0$, the modified Bessel function of the first kind is given by\n\n$$\nI_\\nu(z)=\\sum_{k=0}^{\\infty}\\frac{(z/2)^{2k+\\nu}}{k!\\,\\Gamma(k+\\nu+1)}.\n$$\n\nHere $\\Gamma$ is the Euler gamma function.",
+      "id": "first-kind-bessel-series",
+      "lean_fragment": "  let besselI : ℝ → ℝ → ℝ := fun order z =>\n    tsum (fun k : ℕ =>\n      Real.rpow (z / 2) (2 * (k : ℝ) + order) /\n        ((Nat.factorial k : ℝ) * Real.Gamma ((k : ℝ) + order + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR(x)=\\frac{I_{\\nu_1}(a_1x)}{I_{\\nu_2}(a_2x)}\n$$\n\nunimodal on $(0,\\infty)$?",
+      "id": "scaled-ratio-and-positive-domain",
+      "lean_fragment": "    let ratio : ℝ → ℝ := fun x => besselI nu1 (a1 * x) / besselI nu2 (a2 * x)\n    MonotoneOn ratio (Set.Ioi 0) ∨\n      AntitoneOn ratio (Set.Ioi 0) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the ratio is nondecreasing throughout $(0,\\infty)$, nonincreasing throughout $(0,\\infty)$",
+      "id": "global-monotonicity",
+      "lean_fragment": "    MonotoneOn ratio (Set.Ioi 0) ∨\n      AntitoneOn ratio (Set.Ioi 0) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "changes monotonicity direction at a point $c>0$. In the last case it is nondecreasing on $(0,c]$ and nonincreasing on $[c,\\infty)$, or nonincreasing on $(0,c]$ and nondecreasing on $[c,\\infty)$.",
+      "id": "one-positive-turn",
+      "lean_fragment": "      ∃ turn : ℝ, 0 < turn ∧\n        ((MonotoneOn ratio (Set.Ioc 0 turn) ∧ AntitoneOn ratio (Set.Ici turn)) ∨\n          (AntitoneOn ratio (Set.Ioc 0 turn) ∧ MonotoneOn ratio (Set.Ici turn)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-334f6898061874517a92e0a5b847224df1192d95",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the universal claim with the standard Bessel series and the authors’ four weak monotonicity patterns, including the cases of equal orders or equal scales.",
+      "credit": "Dmitrii Karp, Anna Vishnyakova and Yi Zhang posed the first assertion of Conjecture One. They discuss equal orders and positive even integer differences of orders in the preceding example.",
+      "motivation": "The conjecture asks whether the ratio of two scaled modified Bessel functions of the first kind changes monotonicity direction at most once on the positive half-line for all allowed real orders and scales.",
+      "statement": "For every pair of real orders $\\nu_1\\ge \\nu_2>-1$ and every pair of real scales $0<a_1\\le a_2$, is the ratio\n\n$$\nR(x)=\\frac{I_{\\nu_1}(a_1x)}{I_{\\nu_2}(a_2x)}\n$$\n\nunimodal on $(0,\\infty)$?",
+      "title": "Unimodality of Ratios of Modified Bessel Functions"
+    },
+    "zh": {
+      "contribution": "冻结命题使用标准贝塞尔级数和作者定义的四种非严格单调情形表述全称断言，并保留两阶相等与两尺度相等的情形。",
+      "credit": "Dmitrii Karp、Anna Vishnyakova 和 Yi Zhang 提出了猜想一的首个断言，并在前文讨论等阶以及阶差为正偶整数时的单峰性。",
+      "motivation": "该猜想询问在所有允许的实数阶和正尺度下，两个第一类修正贝塞尔函数之比在整个正半轴上的单调方向是否至多改变一次。",
+      "statement": "对任意实数阶 $\\nu_1\\ge \\nu_2>-1$ 和任意实数尺度 $0<a_1\\le a_2$，比值函数\n\n$$\nR(x)=\\frac{I_{\\nu_1}(a_1x)}{I_{\\nu_2}(a_2x)}\n$$\n\n在 $(0,\\infty)$ 上是否单峰？",
+      "title": "第一类修正贝塞尔函数比值的单峰性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023529-E2C3-ModifiedBesselRatioUnimodality",
+  "review_scope": {
+    "boundary_cases": "The strict lower bounds exclude the singular order endpoint and zero arguments. Equal admissible orders, equal scales, constant quotients and weak monotonicity are allowed.",
+    "correspondence": {
+      "conclusion": "For each such tuple the quotient has at most one change of direction on the positive half-line, with a shared positive turning point in either two-piece pattern.",
+      "correspondence": "The four universal real parameters, positive-argument series, quotient order and weak monotonicity alternatives agree with the displayed conjecture and the authors’ terminology.",
+      "definitions": "The quotient uses the first-kind Bessel expansion invoked after Equation Eight on page eleven. The four weak monotonicity alternatives come from Section Two on page four.",
+      "hypotheses": "The lower order strictly exceeds negative one and the first scale is positive. The first order is at least the second and the second scale is at least the first.",
+      "reviewer": "site-review-MiUFZcKsHgcm1g4JDezAOuR5H58Kzo8nJQ3zMB1C0UE",
+      "scope": "The authors state the full-range unimodality assertion first, then independently conjecture log-concavity under a stricter positive-order hypothesis. This review covers their first assertion.",
+      "source_statement": "The first assertion of Conjecture One on page twelve asks for unimodality of the ratio of the two scaled modified Bessel functions for every admissible pair of orders and pair of scales."
+    },
+    "dependencies": "The only Lean import is Mathlib. The standard Bessel series and the definition of unimodality in the source determine the mathematical interpretation of the target.",
+    "domains": "The order and scale parameters are real, the Bessel series index is natural, and the input and any turning point belong to the positive real half-line.",
+    "nonvacuity": "Orders and scales equal to one give an admissible tuple. On the positive domain both series converge with positive sums, making the ratio well-defined.",
+    "preparer": "site-publication-334f6898061874517a92e0a5b847224df1192d95",
+    "reviewer": "site-review-MiUFZcKsHgcm1g4JDezAOuR5H58Kzo8nJQ3zMB1C0UE",
+    "source_sha256": "82bcc0ac84511fb5c3f7af25f884e515e6bc3fad0638c0729ac26a739be47a99",
+    "target_digest": "a189e9c08ed0b09f13bdce272a16892d686792073b80446969372442090b7745"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Anna Vishnyakova",
+      "Yi Zhang"
+    ],
+    "locator": "Section Four, printed page twelve, the first assertion of Conjecture One.",
+    "path": "README.md",
+    "prior_credit": "Karp, Vishnyakova and Zhang discuss equal orders and positive even integer order differences on page eleven and conjecture unimodality for all admissible real orders on page twelve.",
+    "revision": "334f6898061874517a92e0a5b847224df1192d95",
+    "sha256": "82bcc0ac84511fb5c3f7af25f884e515e6bc3fad0638c0729ac26a739be47a99"
+  },
+  "source_digest": "82bcc0ac84511fb5c3f7af25f884e515e6bc3fad0638c0729ac26a739be47a99",
+  "sources": {
+    "README.md": {
+      "sha256": "82bcc0ac84511fb5c3f7af25f884e515e6bc3fad0638c0729ac26a739be47a99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let besselI : ℝ → ℝ → ℝ := fun order z =>\n    tsum (fun k : ℕ =>\n      Real.rpow (z / 2) (2 * (k : ℝ) + order) /\n        ((Nat.factorial k : ℝ) * Real.Gamma ((k : ℝ) + order + 1)))\n  ∀ nu1 nu2 a1 a2 : ℝ, -1 < nu2 → nu2 ≤ nu1 → 0 < a1 → a1 ≤ a2 →\n    let ratio : ℝ → ℝ := fun x => besselI nu1 (a1 * x) / besselI nu2 (a2 * x)\n    MonotoneOn ratio (Set.Ioi 0) ∨\n      AntitoneOn ratio (Set.Ioi 0) ∨\n      ∃ turn : ℝ, 0 < turn ∧\n        ((MonotoneOn ratio (Set.Ioc 0 turn) ∧ AntitoneOn ratio (Set.Ici turn)) ∨\n          (AntitoneOn ratio (Set.Ioc 0 turn) ∧ MonotoneOn ratio (Set.Ici turn)))\n",
+    "state": "preparing",
+    "target_digest": "a189e9c08ed0b09f13bdce272a16892d686792073b80446969372442090b7745"
+  },
+  "target_id": "proposition"
+}

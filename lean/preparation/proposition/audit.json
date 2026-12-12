@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orders equal to zero and orders between negative one and zero are permitted. A lower order of negative one and a first scale of zero are excluded.",
+      "clause": "order-and-scale-domain",
+      "conclusion": "Each admissible quadruple must satisfy one of the monotonicity patterns on the entire positive real half-line.",
+      "definitions": "The orders label the two first-kind modified Bessel functions. The scales are real multipliers of the common positive argument.",
+      "dependencies": "The upper order and upper scale inherit their respective strict lower bounds from the lower members of the chains. The surplus integral parameter can be instantiated at zero.",
+      "hypotheses": "The lower order is strictly greater than negative one and the lower scale is strictly positive. The two chains allow equality between the orders and between the scales.",
+      "nonvacuity": "Orders and scales both equal to one satisfy the premises. Negative orders also occur, for example when both orders are negative one half.",
+      "quantifiers": "Every two real orders and every two real scales are bound universally, with the inequalities as premises for each choice.",
+      "scope_and_credit": "These are the parameter ranges of the first assertion of Conjecture One, posed by Dmitrii Karp, Anna Vishnyakova and Yi Zhang on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero contributes a positive term. The strict positivity of the argument permits real powers for negative or fractional orders.",
+      "clause": "first-kind-bessel-series",
+      "conclusion": "The two instances of this real-valued series denote the first-kind modified Bessel values at the two scaled arguments used in the quotient.",
+      "definitions": "Each term has base half the argument and exponent twice the natural index plus the order. Its denominator is the natural factorial times Euler gamma at the index plus the order plus one.",
+      "dependencies": "Mathlib supplies real powers, Euler gamma, natural factorial and the infinite sum. The standard expansion invoked immediately after Equation Eight supplies the mathematical definition.",
+      "hypotheses": "Both scales and the evaluation variable are positive on the ratio domain, and both orders exceed negative one. Each gamma argument is therefore positive.",
+      "nonvacuity": "At each admissible argument the ratio of successive series terms tends to zero, so the series converges. Positive terms and the positive zeroth term give a positive sum.",
+      "quantifiers": "The series defines a function of a real order and a real argument. The infinite sum ranges over all natural indices beginning at zero.",
+      "scope_and_credit": "Page eleven invokes the standard first-kind modified Bessel expansion and cites Mao and Tian at page 217 for it. The conjecture itself is attributed to Karp, Vishnyakova and Zhang.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded from every comparison. The positive half-line extends without an upper endpoint and permits equal orders and equal scales.",
+      "clause": "scaled-ratio-and-positive-domain",
+      "conclusion": "The target asserts unimodality of this quotient itself on the full open positive real half-line.",
+      "definitions": "The numerator uses the first order and first scale, and the denominator uses the second order and second scale, in the order printed in the conjecture.",
+      "dependencies": "Convergence and positivity of the standard series give a well-defined real quotient. The series also converges locally uniformly on the positive half-line, making the quotient continuous there.",
+      "hypotheses": "Positive scales and positive inputs make both Bessel arguments positive. The order bounds make both gamma arguments positive at every natural summation index.",
+      "nonvacuity": "The domain contains one and two. The denominator is positive at every comparison point, so Mathlib real division has its ordinary field value there.",
+      "quantifiers": "For every admissible parameter tuple the comparison variable ranges over the entire positive half-line. Both Bessel evaluations use that same variable.",
+      "scope_and_credit": "Page twelve presents this quotient as a function of the positive input, after Theorem Four dot Three treats a Nuttall ratio with a different variable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant quotients satisfy both weak monotonicity directions. Equal orders and equal scales give a constant quotient of one on the positive half-line.",
+      "clause": "global-monotonicity",
+      "conclusion": "Either global monotonicity direction already meets the authors’ definition of at most one change of direction.",
+      "definitions": "MonotoneOn is nondecreasing and AntitoneOn is nonincreasing. Set.Ioi at zero is the positive half-line used in both branches.",
+      "dependencies": "The global alternatives use Mathlib order predicates directly and depend on the quotient being defined on the whole positive half-line.",
+      "hypotheses": "Both arguments in a monotonicity comparison lie in the same open positive domain and are evaluated with the fixed admissible orders and scales.",
+      "nonvacuity": "There are distinct ordered positive inputs, and a constant admissible quotient illustrates that the weak inequalities have the intended meaning.",
+      "quantifiers": "For either global branch, every ordered pair of positive real inputs is compared. Equal inputs produce reflexive comparisons.",
+      "scope_and_credit": "Section Two on page four gives the first two possibilities in the authors’ four-case definition and explicitly includes constant functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both pieces include the turning point and their union is precisely the open positive half-line. Weak inequalities allow constant stretches and more than one valid choice of turning point.",
+      "clause": "one-positive-turn",
+      "conclusion": "The target permits the function to be nondecreasing then nonincreasing or nonincreasing then nondecreasing across the shared positive turning point.",
+      "definitions": "The left interval excludes zero and includes the turning point. The right interval includes the same turning point and extends upward without bound.",
+      "dependencies": "The quotient is continuous at each positive point by locally uniform convergence of the series and positivity of its denominator. This agrees with the endpoint convention used in the proof of Lemma Two dot Four.",
+      "hypotheses": "The turning point must be strictly positive. Each monotonicity comparison uses two points in the indicated interval in increasing order.",
+      "nonvacuity": "For every positive turning point, its half and twice its value lie strictly on opposite sides and provide genuine comparison points for the two intervals.",
+      "quantifiers": "The third disjunct permits one existentially quantified positive real turning point for the chosen orders and scales, followed by universal comparisons on each interval.",
+      "scope_and_credit": "The two turning directions are the last two possibilities on page four in Karp, Vishnyakova and Zhang’s definition, applied to their first assertion on page twelve.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4220a6b2f8136a7a1c5cf3a9162f79fca765f22848db75cdb125252858ea59d7",
+  "repository": "lean4human/L4H-20261212-023529-E2C3-ModifiedBesselRatioUnimodality",
+  "reviewer_operation": "site-review-MiUFZcKsHgcm1g4JDezAOuR5H58Kzo8nJQ3zMB1C0UE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first assertion of Conjecture One together with the definitions on pages four and eleven accounts for every parameter, the ordered quotient and the four possible monotonicity patterns. The source also writes a nonnegative parameter inherited from the Nuttall integral in Equation Eight. It has no occurrence in the Bessel ratio or its unimodality condition. Instantiating that parameter at zero gives the frozen assertion, and applying the frozen assertion for every permitted value recovers the original first assertion. The following log-concavity sentence has a stricter order domain and is recorded as a separate conjecture clause.",
+  "source_digest": "82bcc0ac84511fb5c3f7af25f884e515e6bc3fad0638c0729ac26a739be47a99",
+  "target_id": "proposition"
+}
